@@ -1,0 +1,484 @@
+[gd_scene format=3 uid="uid://c1tbqt0oy6i6s"]
+
+[ext_resource type="Texture2D" uid="uid://4nnk1rbj4x5q" path="res://Gravity_flip-assets/Gravity_flip-assets/main_background.png" id="1_bg"]
+[ext_resource type="Script" uid="uid://ba4n1dpt0n676" path="res://level_2.gd" id="1_wwdpc"]
+[ext_resource type="Texture2D" uid="uid://chgxbr10ul52l" path="res://Gravity_flip-assets/Gravity_flip-assets/platform.png" id="2_platform"]
+[ext_resource type="Texture2D" uid="uid://cbi6u5x8chxuo" path="res://Gravity_flip-assets/Gravity_flip-assets/spikes.png" id="3_spikes"]
+[ext_resource type="Texture2D" uid="uid://fyjvn2e7fw8e" path="res://Gravity_flip-assets/Gravity_flip-assets/portal.png" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://c25blj0yyrokx" path="res://player.tscn" id="5_player"]
+[ext_resource type="Script" uid="uid://b4dgi6cn55ox0" path="res://abcd.gd" id="7_6x3wt"]
+[ext_resource type="Texture2D" uid="uid://bqqopl6ox0fma" path="res://Gravity_flip-assets/Gravity_flip-assets/Checkpoint_marker.png" id="8_3453u"]
+[ext_resource type="Script" uid="uid://wji3q3uuddnr" path="res://area_2d_2.gd" id="9_46pvi"]
+
+[sub_resource type="RectangleShape2D" id="A_Start_shape"]
+size = Vector2(684, 14)
+
+[sub_resource type="RectangleShape2D" id="A_EntryStep_shape"]
+size = Vector2(194, 24)
+
+[sub_resource type="RectangleShape2D" id="A_FirstCeiling_shape"]
+size = Vector2(394, 24)
+
+[sub_resource type="RectangleShape2D" id="A_SafeLanding_shape"]
+size = Vector2(244, 24)
+
+[sub_resource type="RectangleShape2D" id="B_FloorRun_shape"]
+size = Vector2(524, 24)
+
+[sub_resource type="RectangleShape2D" id="B_CeilingRoute_shape"]
+size = Vector2(484, 24)
+
+[sub_resource type="RectangleShape2D" id="B_Connector_shape"]
+size = Vector2(204, 24)
+
+[sub_resource type="RectangleShape2D" id="B_ReturnFloor_shape"]
+size = Vector2(364, 28)
+
+[sub_resource type="RectangleShape2D" id="Checkpoint1_Platform_shape"]
+size = Vector2(414, 24)
+
+[sub_resource type="RectangleShape2D" id="D_FloorApproach_shape"]
+size = Vector2(324, 24)
+
+[sub_resource type="RectangleShape2D" id="D_CeilingPassage_shape"]
+size = Vector2(374, 24)
+
+[sub_resource type="RectangleShape2D" id="D_MidairConnector_shape"]
+size = Vector2(174, 24)
+
+[sub_resource type="RectangleShape2D" id="D_FloorReturn_shape"]
+size = Vector2(314, 24)
+
+[sub_resource type="RectangleShape2D" id="Checkpoint2_Platform_shape"]
+size = Vector2(314, 24)
+
+[sub_resource type="RectangleShape2D" id="F_FloorStart_shape"]
+size = Vector2(284, 24)
+
+[sub_resource type="RectangleShape2D" id="F_CeilingStep_shape"]
+size = Vector2(314, 24)
+
+[sub_resource type="RectangleShape2D" id="F_LongGapLanding_shape"]
+size = Vector2(204, 24)
+
+[sub_resource type="RectangleShape2D" id="F_FinalFloor_shape"]
+size = Vector2(314, 24)
+
+[sub_resource type="RectangleShape2D" id="G_ExitPlatform_shape"]
+size = Vector2(314, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 134.31679
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 121.5648
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b1lj4"]
+radius = 117.06836
+
+[node name="Level2" type="Node2D" unique_id=1516935825]
+script = ExtResource("1_wwdpc")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=184482189]
+z_index = -10
+position = Vector2(1842.0001, 125.35004)
+scale = Vector2(2.9330144, 2.4938364)
+texture = ExtResource("1_bg")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=246848115]
+
+[node name="SectionA_Entrance" type="Node2D" parent="Platforms" unique_id=1812506971]
+
+[node name="A_Start" type="StaticBody2D" parent="Platforms/SectionA_Entrance" unique_id=599021406]
+position = Vector2(-210, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionA_Entrance/A_Start" unique_id=1387990834]
+scale = Vector2(0.3418, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionA_Entrance/A_Start" unique_id=701461675]
+position = Vector2(0, -18)
+shape = SubResource("A_Start_shape")
+
+[node name="A_EntryStep" type="StaticBody2D" parent="Platforms/SectionA_Entrance" unique_id=666717243]
+position = Vector2(100, 760)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionA_Entrance/A_EntryStep" unique_id=2039527436]
+scale = Vector2(0.1025, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionA_Entrance/A_EntryStep" unique_id=1084535726]
+position = Vector2(2, -11)
+shape = SubResource("A_EntryStep_shape")
+
+[node name="A_FirstCeiling" type="StaticBody2D" parent="Platforms/SectionA_Entrance" unique_id=224554833]
+position = Vector2(400, 300)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionA_Entrance/A_FirstCeiling" unique_id=821613116]
+scale = Vector2(0.2002, 0.22)
+texture = ExtResource("2_platform")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionA_Entrance/A_FirstCeiling" unique_id=800727757]
+position = Vector2(4, 14)
+shape = SubResource("A_FirstCeiling_shape")
+
+[node name="A_SafeLanding" type="StaticBody2D" parent="Platforms/SectionA_Entrance" unique_id=1719092746]
+position = Vector2(780, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionA_Entrance/A_SafeLanding" unique_id=193398241]
+scale = Vector2(0.127, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionA_Entrance/A_SafeLanding" unique_id=1741344755]
+position = Vector2(0, -17)
+shape = SubResource("A_SafeLanding_shape")
+
+[node name="SectionB_FirstInversion" type="Node2D" parent="Platforms" unique_id=1635564760]
+
+[node name="B_FloorRun" type="StaticBody2D" parent="Platforms/SectionB_FirstInversion" unique_id=138585843]
+position = Vector2(450, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionB_FirstInversion/B_FloorRun" unique_id=1608881579]
+scale = Vector2(0.2637, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionB_FirstInversion/B_FloorRun" unique_id=1565811033]
+position = Vector2(0, -15)
+shape = SubResource("B_FloorRun_shape")
+
+[node name="B_CeilingRoute" type="StaticBody2D" parent="Platforms/SectionB_FirstInversion" unique_id=709883537]
+position = Vector2(850, 300)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionB_FirstInversion/B_CeilingRoute" unique_id=1745866364]
+scale = Vector2(0.2441, 0.22)
+texture = ExtResource("2_platform")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionB_FirstInversion/B_CeilingRoute" unique_id=1159194726]
+position = Vector2(0, 13)
+shape = SubResource("B_CeilingRoute_shape")
+
+[node name="B_Connector" type="StaticBody2D" parent="Platforms/SectionB_FirstInversion" unique_id=1958717423]
+position = Vector2(1150, 720)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionB_FirstInversion/B_Connector" unique_id=738772548]
+scale = Vector2(0.1074, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionB_FirstInversion/B_Connector" unique_id=1017045252]
+position = Vector2(0, -13)
+shape = SubResource("B_Connector_shape")
+
+[node name="B_ReturnFloor" type="StaticBody2D" parent="Platforms/SectionB_FirstInversion" unique_id=67799387]
+position = Vector2(1200, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionB_FirstInversion/B_ReturnFloor" unique_id=138578429]
+scale = Vector2(0.1855, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionB_FirstInversion/B_ReturnFloor" unique_id=957001389]
+position = Vector2(0, -7)
+shape = SubResource("B_ReturnFloor_shape")
+
+[node name="SectionC_Checkpoint1" type="Node2D" parent="Platforms" unique_id=1750834202]
+
+[node name="Checkpoint1_Platform" type="StaticBody2D" parent="Platforms/SectionC_Checkpoint1" unique_id=1792126122]
+position = Vector2(1515, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionC_Checkpoint1/Checkpoint1_Platform" unique_id=859021610]
+scale = Vector2(0.21, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionC_Checkpoint1/Checkpoint1_Platform" unique_id=1322989638]
+position = Vector2(0, -15)
+shape = SubResource("Checkpoint1_Platform_shape")
+
+[node name="SectionD_DoubleTroubleChamber" type="Node2D" parent="Platforms" unique_id=749271167]
+
+[node name="D_FloorApproach" type="StaticBody2D" parent="Platforms/SectionD_DoubleTroubleChamber" unique_id=792461694]
+position = Vector2(1910, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_FloorApproach" unique_id=1866433542]
+scale = Vector2(0.166, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_FloorApproach" unique_id=956645206]
+position = Vector2(0, -19)
+shape = SubResource("D_FloorApproach_shape")
+
+[node name="D_CeilingPassage" type="StaticBody2D" parent="Platforms/SectionD_DoubleTroubleChamber" unique_id=1007189939]
+position = Vector2(2240, 300)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_CeilingPassage" unique_id=209716485]
+scale = Vector2(0.1904, 0.22)
+texture = ExtResource("2_platform")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_CeilingPassage" unique_id=949079088]
+position = Vector2(0, 16)
+shape = SubResource("D_CeilingPassage_shape")
+
+[node name="D_MidairConnector" type="StaticBody2D" parent="Platforms/SectionD_DoubleTroubleChamber" unique_id=426836976]
+position = Vector2(2520, 710)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_MidairConnector" unique_id=354923750]
+scale = Vector2(0.0928, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_MidairConnector" unique_id=89546399]
+position = Vector2(1, -13)
+shape = SubResource("D_MidairConnector_shape")
+
+[node name="D_FloorReturn" type="StaticBody2D" parent="Platforms/SectionD_DoubleTroubleChamber" unique_id=1901789186]
+position = Vector2(2550, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_FloorReturn" unique_id=251840484]
+scale = Vector2(0.1611, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionD_DoubleTroubleChamber/D_FloorReturn" unique_id=1656527451]
+position = Vector2(0, -15)
+shape = SubResource("D_FloorReturn_shape")
+
+[node name="SectionE_Checkpoint2" type="Node2D" parent="Platforms" unique_id=1603209717]
+
+[node name="Checkpoint2_Platform" type="StaticBody2D" parent="Platforms/SectionE_Checkpoint2" unique_id=452390946]
+position = Vector2(2700, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionE_Checkpoint2/Checkpoint2_Platform" unique_id=2113726173]
+scale = Vector2(0.1611, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionE_Checkpoint2/Checkpoint2_Platform" unique_id=1197813730]
+position = Vector2(0, -20)
+shape = SubResource("Checkpoint2_Platform_shape")
+
+[node name="SectionF_FinalInversion" type="Node2D" parent="Platforms" unique_id=1082567910]
+
+[node name="F_FloorStart" type="StaticBody2D" parent="Platforms/SectionF_FinalInversion" unique_id=1838682006]
+position = Vector2(2910, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionF_FinalInversion/F_FloorStart" unique_id=1410174535]
+scale = Vector2(0.1465, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionF_FinalInversion/F_FloorStart" unique_id=1040045448]
+position = Vector2(0, -18)
+shape = SubResource("F_FloorStart_shape")
+
+[node name="F_CeilingStep" type="StaticBody2D" parent="Platforms/SectionF_FinalInversion" unique_id=276126265]
+position = Vector2(3250, 300)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionF_FinalInversion/F_CeilingStep" unique_id=1740073933]
+scale = Vector2(0.1611, 0.22)
+texture = ExtResource("2_platform")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionF_FinalInversion/F_CeilingStep" unique_id=556171093]
+position = Vector2(0, 15)
+shape = SubResource("F_CeilingStep_shape")
+
+[node name="F_LongGapLanding" type="StaticBody2D" parent="Platforms/SectionF_FinalInversion" unique_id=1219780203]
+position = Vector2(3565, 720)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionF_FinalInversion/F_LongGapLanding" unique_id=1763410256]
+scale = Vector2(0.1074, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionF_FinalInversion/F_LongGapLanding" unique_id=1631043787]
+position = Vector2(0, -13)
+shape = SubResource("F_LongGapLanding_shape")
+
+[node name="F_FinalFloor" type="StaticBody2D" parent="Platforms/SectionF_FinalInversion" unique_id=82584387]
+position = Vector2(3650, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionF_FinalInversion/F_FinalFloor" unique_id=1346136163]
+scale = Vector2(0.1611, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionF_FinalInversion/F_FinalFloor" unique_id=780879198]
+position = Vector2(0, -8)
+shape = SubResource("F_FinalFloor_shape")
+
+[node name="SectionG_Exit" type="Node2D" parent="Platforms" unique_id=249705553]
+
+[node name="G_ExitPlatform" type="StaticBody2D" parent="Platforms/SectionG_Exit" unique_id=2043158761]
+position = Vector2(3690, 1100)
+collision_layer = 2
+
+[node name="PlatformArt" type="Sprite2D" parent="Platforms/SectionG_Exit/G_ExitPlatform" unique_id=1482278666]
+scale = Vector2(0.1611, 0.22)
+texture = ExtResource("2_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/SectionG_Exit/G_ExitPlatform" unique_id=1387349227]
+position = Vector2(0, -15)
+shape = SubResource("G_ExitPlatform_shape")
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1141432740]
+
+[node name="A_FloorSpikes" type="Area2D" parent="Hazards" unique_id=85276334]
+position = Vector2(0, 1005)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/A_FloorSpikes" unique_id=1819082937]
+position = Vector2(-23, 19)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/A_FloorSpikes" unique_id=732092919]
+position = Vector2(-18, 28)
+polygon = PackedVector2Array(-5, -31, -40, 9, -72, -44, -115, 22, -37, 34, 93, 32, 100, 15, 59, -40, 29, 13)
+
+[node name="B_FloorSpikes" type="Area2D" parent="Hazards" unique_id=2084526970]
+position = Vector2(600, 1005)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/B_FloorSpikes" unique_id=685907333]
+position = Vector2(-3, 35)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/B_FloorSpikes" unique_id=248182163]
+position = Vector2(0, 45)
+polygon = PackedVector2Array(0, -27, -4, -50, 30, 1, 67, -43, 104, 23, -28, 30, -106, 32, -71, -41, -43, 7, -7, -50)
+
+[node name="B_CeilingSpikes" type="Area2D" parent="Hazards" unique_id=828343516]
+position = Vector2(970, 395)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/B_CeilingSpikes" unique_id=2006163811]
+position = Vector2(-26, -41)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+flip_v = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/B_CeilingSpikes" unique_id=1324593930]
+position = Vector2(-28, -53)
+polygon = PackedVector2Array(0, -1, 0, 2, 3, 53, 39, -9, 71, 43, 104, -7, 103, -30, -96, -39, -105, -10, -66, 41, -41, 0, -5, 48)
+
+[node name="D_FloorSpikes" type="Area2D" parent="Hazards" unique_id=1893657902]
+position = Vector2(1910, 1005)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/D_FloorSpikes" unique_id=1479832513]
+position = Vector2(-8, 30)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/D_FloorSpikes" unique_id=1319421759]
+position = Vector2(-9, 37)
+polygon = PackedVector2Array(3, -48, 33, 9, 68, -35, 109, 21, 107, 32, -100, 32, -100, 13, -68, -34, -35, 16)
+
+[node name="D_CeilingSpikes" type="Area2D" parent="Hazards" unique_id=1530803109]
+position = Vector2(2300, 395)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/D_CeilingSpikes" unique_id=914154321]
+position = Vector2(-11, -46)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+flip_v = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/D_CeilingSpikes" unique_id=1582507711]
+position = Vector2(-12, -61)
+polygon = PackedVector2Array(17, -1, 5, 56, 35, -2, 69, 54, 108, -15, 97, -24, -101, -25, -101, -9, -66, 47, -37, -4, 0, 56)
+
+[node name="F_FloorSpikes" type="Area2D" parent="Hazards" unique_id=46792850]
+position = Vector2(2930, 1005)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/F_FloorSpikes" unique_id=915105101]
+position = Vector2(-9, 34)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/F_FloorSpikes" unique_id=1425909748]
+position = Vector2(-5, 43)
+polygon = PackedVector2Array(-4, -45, 31, 15, 63, -37, 104, 27, 86, 31, -105, 31, -107, 9, -73, -40, -40, 6)
+
+[node name="F_CeilingSpikes" type="Area2D" parent="Hazards" unique_id=2069056113]
+position = Vector2(3310, 395)
+collision_layer = 4
+
+[node name="SpikeArt" type="Sprite2D" parent="Hazards/F_CeilingSpikes" unique_id=1127660083]
+position = Vector2(-51, -45)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_spikes")
+flip_v = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hazards/F_CeilingSpikes" unique_id=673957834]
+position = Vector2(-51, -59)
+polygon = PackedVector2Array(1, 48, 40, -2, 66, 46, 107, -9, 95, -30, -102, -27, -102, -27, -102, -11, -65, 48, -35, 0)
+
+[node name="ExitPortal" type="Area2D" parent="." unique_id=901470604]
+position = Vector2(3700, 925)
+collision_layer = 4
+
+[node name="PortalArt" type="Sprite2D" parent="ExitPortal" unique_id=1078300383]
+position = Vector2(-12, 9)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_portal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitPortal" unique_id=472151472]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="Player" parent="." unique_id=499466163 instance=ExtResource("5_player")]
+position = Vector2(-370.99997, 916)
+scale = Vector2(0.35, 0.35)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1653595885]
+position = Vector2(113, 9)
+script = ExtResource("7_6x3wt")
+
+[node name="CheckpointMarker" type="Sprite2D" parent="Area2D" unique_id=469312529]
+position = Vector2(1039, 582)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_3453u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=464330053]
+position = Vector2(1036, 571)
+shape = SubResource("CircleShape2D_13qdw")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=2022536838]
+position = Vector2(1368, -66)
+script = ExtResource("9_46pvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=2078748145]
+position = Vector2(1171, 628)
+shape = SubResource("CircleShape2D_b1lj4")
+
+[node name="CheckpointMarker" type="Sprite2D" parent="Area2D2" unique_id=715422530]
+position = Vector2(1165, 664)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_3453u")
+
+[connection signal="body_entered" from="Hazards/A_FloorSpikes" to="." method="_on_a_floor_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/B_FloorSpikes" to="." method="_on_b_floor_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/B_CeilingSpikes" to="." method="_on_b_ceiling_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/D_FloorSpikes" to="." method="_on_d_floor_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/D_CeilingSpikes" to="." method="_on_d_ceiling_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/F_FloorSpikes" to="." method="_on_f_floor_spikes_body_entered"]
+[connection signal="body_entered" from="Hazards/F_CeilingSpikes" to="." method="_on_f_ceiling_spikes_body_entered"]
+[connection signal="body_entered" from="ExitPortal" to="." method="_on_exit_portal_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

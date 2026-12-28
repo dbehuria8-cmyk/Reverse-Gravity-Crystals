@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c25blj0yyrokx"]
+
+[ext_resource type="Texture2D" uid="uid://dlpjhvcmmka3c" path="res://Gravity_flip-assets/Gravity_flip-assets/player.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://boblmaaifpe3" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" path="res://touch_controls.gd" id="2_touch"]
+[ext_resource type="Texture2D" uid="uid://e828ggkmkqu1" path="res://Gravity_flip-assets/Gravity_flip-assets/ui_icons.png" id="3_icons"]
+
+[node name="player" type="CharacterBody2D" unique_id=2023446504]
+collision_mask = 6
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=85522131]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1695955187]
+position = Vector2(-74, -72)
+polygon = PackedVector2Array(16, -23, 14, -24, 26, -17, 141, -15, 163, 5, 165, 78, 191, 104, 192, 119, 179, 127, 168, 117, 165, 140, 151, 158, 138, 157, 149, 185, 137, 190, 121, 189, 88, 188, 93, 167, 93, 159, 56, 158, 61, 181, 55, 191, 1, 190, 1, 172, 12, 160, -13, 141, -16, 115, -23, 125, -38, 125, -42, 104, -18, 78, -17, 16, -13, -3, 0, -1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1277130907]
+zoom = Vector2(0.5, 0.5)
+limit_left = -578
+limit_top = -1042
+limit_right = 3856
+limit_bottom = 1317
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("2_touch")
+
+[node name="Left" type="TouchScreenButton" parent="TouchControls"]
+
+[node name="Sprite2D" type="Sprite2D" parent="TouchControls/Left"]
+texture = ExtResource("3_icons")
+hframes = 5
+vframes = 2
+frame = 8
+
+[node name="Right" type="TouchScreenButton" parent="TouchControls"]
+
+[node name="Sprite2D" type="Sprite2D" parent="TouchControls/Right"]
+texture = ExtResource("3_icons")
+hframes = 5
+vframes = 2
+frame = 8
+
+[node name="Jump" type="TouchScreenButton" parent="TouchControls"]
+
+[node name="Sprite2D" type="Sprite2D" parent="TouchControls/Jump"]
+texture = ExtResource("3_icons")
+hframes = 5
+vframes = 2
+frame = 8
+
+[node name="Flip" type="TouchScreenButton" parent="TouchControls"]
+
+[node name="Sprite2D" type="Sprite2D" parent="TouchControls/Flip"]
+texture = ExtResource("3_icons")
+hframes = 5
+vframes = 2
+frame = 9

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cobdb444juequ"]
+
+[ext_resource type="Script" uid="uid://b2mypetasf4lg" path="res://energy_crystal.gd" id="1_o76h8"]
+[ext_resource type="Texture2D" uid="uid://d2kejie3ea61g" path="res://Gravity_flip-assets/Gravity_flip-assets/Energy_crystal.png" id="1_svqqq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 99.48869
+
+[node name="Energy_crystal" type="Area2D" unique_id=2066244670]
+script = ExtResource("1_o76h8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146980345]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_svqqq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1848858952]
+shape = SubResource("CircleShape2D_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

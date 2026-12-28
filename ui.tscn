@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dv855cpk0wk6b"]
+
+[ext_resource type="Script" uid="uid://chbtx817iiqfi" path="res://ui.gd" id="1_27fn8"]
+[ext_resource type="Texture2D" uid="uid://4nnk1rbj4x5q" path="res://Gravity_flip-assets/Gravity_flip-assets/main_background.png" id="1_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://ca6h4ejrkf66n" path="res://Gravity_flip-assets/Gravity_flip-assets/logo.png" id="2_27fn8"]
+
+[node name="ui" type="Node2D" unique_id=744049705]
+position = Vector2(718, 461)
+script = ExtResource("1_27fn8")
+
+[node name="Control" type="Control" parent="." unique_id=1022063189]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=156601587]
+texture = ExtResource("1_m6e0p")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1601316920]
+position = Vector2(-106, -221)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_27fn8")
+
+[node name="Button" type="Button" parent="." unique_id=1173955737]
+offset_left = -362.0
+offset_top = -111.0
+offset_right = 167.0
+offset_bottom = -2.0
+text = "START"
+
+[node name="Button2" type="Button" parent="." unique_id=1755961155]
+offset_left = -362.0
+offset_top = 43.0
+offset_right = 167.0
+offset_bottom = 152.0
+text = "INSTRUCTIONS"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1944023587]
+offset_left = -645.0
+offset_top = 30.0
+offset_right = -489.0
+offset_bottom = 139.0
+text = "QUIT"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

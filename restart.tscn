@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c4bv3y3ettb0o"]
+
+[ext_resource type="Script" uid="uid://dly6tc0gt2nvy" path="res://canvas_layer.gd" id="1_gkhr7"]
+[ext_resource type="Script" uid="uid://dvnppx5w7coev" path="res://restart.gd" id="2_d0liw"]
+[ext_resource type="Script" uid="uid://ccvchrqulwq04" path="res://restart_ui.gd" id="2_un2oh"]
+[ext_resource type="Script" uid="uid://h4bcc6mndg51" path="res://quit_button.gd" id="4_un2oh"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2002491091]
+script = ExtResource("1_gkhr7")
+
+[node name="Control" type="Control" parent="." unique_id=1884362653]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_un2oh")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1384328877]
+layout_mode = 0
+offset_left = -589.0
+offset_top = -384.0
+offset_right = 3872.0
+offset_bottom = 1364.0
+color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+
+[node name="restart" type="Button" parent="Control" unique_id=2140879274]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 275.0
+offset_right = 628.0
+offset_bottom = 441.0
+text = "RESTART
+"
+script = ExtResource("2_d0liw")
+
+[node name="QuitButton" type="Button" parent="." unique_id=825359083]
+offset_left = 133.0
+offset_top = 491.0
+offset_right = 647.0
+offset_bottom = 600.0
+text = "QUIT"
+script = ExtResource("4_un2oh")
+
+[connection signal="pressed" from="Control/restart" to="Control" method="_on_restart_pressed"]
+[connection signal="pressed" from="QuitButton" to="QuitButton" method="_on_pressed"]
